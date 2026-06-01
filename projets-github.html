@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Projets GitHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f4f0e8;
+    --accent: #d63a2a;
+    --muted: #8a8070;
+    --border: #c8c0b0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  header {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 2rem 2.5rem;
+    border-bottom: 1.5px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 59px,
+        var(--border) 59px,
+        var(--border) 60px
+      );
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    z-index: 2;
+    padding: 3rem 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 13rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--accent);
+    font-size: 0.85em;
+  }
+
+  .hero-sub {
+    margin-top: 2.5rem;
+    max-width: 480px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 12px;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    padding: 0.9rem 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+  .hero-cta:hover { background: var(--accent); }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+
+  .hero-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    user-select: none;
+  }
+
+  .hero-stack {
+    text-align: right;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── PROJECTS ── */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .section-count {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  }
+
+  .project-card {
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+    cursor: pointer;
+  }
+  .project-card:hover { background: var(--ink); }
+  .project-card:hover .card-title,
+  .project-card:hover .card-tech,
+  .project-card:hover .card-desc { color: var(--paper); }
+  .project-card:hover .card-tag { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+  .project-card:hover .card-num { -webkit-text-stroke-color: rgba(244,240,232,0.15); }
+  .project-card:hover .card-arrow { opacity: 1; transform: translate(0, 0); color: var(--paper); }
+
+  .card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    margin-bottom: 1.5rem;
+    transition: -webkit-text-stroke-color 0.25s;
+    user-select: none;
+  }
+
+  .card-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+    transition: color 0.25s;
+  }
+
+  .card-desc {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    transition: color 0.25s;
+  }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+
+  .card-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+
+  .card-tech {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    font-size: 1.5rem;
+    opacity: 0;
+    transform: translate(-6px, 6px);
+    transition: opacity 0.25s, transform 0.25s, color 0.25s;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1.5px solid var(--ink);
+    padding: 3rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-link {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .card-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 1.5rem; }
+    .section-header { padding: 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card { padding: 2rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+    .hero-number { font-size: 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="nav-logo">Code & Git</a>
+    <div class="nav-links">
+      <a href="#projets">Projets</a>
+      <a href="https://github.com" target="_blank">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <div class="hero-center">
+    <p class="hero-label">// Portfolio de projets</p>
+    <h1>MES<br><em>PROJETS</em><br>GITHUB</h1>
+    <p class="hero-sub">
+      Une collection de projets open source — du script utilitaire
+      au full-stack complet. Chaque ligne de code, un apprentissage.
+    </p>
+    <a href="#projets" class="hero-cta">
+      Voir les projets
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero-footer">
+    <span class="hero-number">08</span>
+    <div class="hero-stack">
+      <div>HTML · CSS · JS</div>
+      <div>Python · Node.js</div>
+      <div>Git · GitHub</div>
+    </div>
+  </div>
+</header>
+
+<div class="section-header" id="projets">
+  <span class="section-title">Projets</span>
+  <span class="section-count">08 dépôts publics</span>
+</div>
+
+<div class="projects-grid">
+
+  <div class="project-card card-reveal">
+    <div class="card-num">01</div>
+    <div class="card-title">Gestionnaire de Tâches</div>
+    <p class="card-desc">Application web de gestion de tâches avec drag & drop, filtres et persistance locale.</p>
+    <div class="card-tags">
+      <span class="card-tag">Frontend</span>
+      <span class="card-tag">Débutant</span>
+    </div>
+    <div class="card-tech">HTML · CSS · JavaScript</div>
+    <div class="card-arrow">↗</div>
+  </div>
+
+  <div class="project-card card-reveal">
+    <div class="card-num">02</div>
+    <div class="card-title">Application Météo</div>
+    <p class="card-desc">Météo en temps réel via l'API OpenWeatherMap avec recherche de ville et affichage des prévisions.</p>
+    <div class="card-tags">
+      <span class="card-tag">API</span>
+      <span class="card-tag">Intermédiaire</span>
+    </div>
+    <div class="card-tech">React · Fetch API</div>
+    <div class="card-arrow">↗</div>
+  </div>
+
+  <div class="project-card card-reveal">
+    <div class="card-num">03</div>
+    <div class="card-title">API REST Bibliothèque</div>
+    <p class="card-desc">Backend complet avec authentification JWT, CRUD livres/auteurs, et documentation Swagger.</p>
+    <div class="card-tags">
+      <span class="card-tag">Backend</span>
+      <span class="card-tag">Intermédiaire</span>
+    </div>
+    <div class="card-tech">Node.js · Express · MongoDB</div>
+    <div class="card-arrow">↗</div>
+  </div>
+
+  <div class="project-card card-reveal">
+    <div class="card-num">04</div>
+    <div class="card-title">Bot Discord Utilitaire</div>
+    <p class="card-desc">Bot Discord avec commandes de rappels, citation du jour, météo et sondages interactifs.</p>
+    <div class="card-tags">
+      <span class="card-tag">Automatisation</span>
+      <span class="card-tag">Intermédiaire</span>
+    </div>
+    <div class="card-tech">Python · discord.py</div>
+    <div class="card-arrow">↗</div>
+  </div>
+
+  <div class="project-card card-reveal">
+    <div class="card-num">05</div>
+    <div class="card-title">Analyseur de CSV</div>
+    <p class="card-desc">Outil de visualisation de données CSV qui génère des graphiques et un rapport statistique automatique.</p>
+    <div class="card-tags">
+      <span class="card-tag">Data</span>
+      <span class="card-tag">Débutant</span>
+    </div>
+    <div class="card-tech">Python · Pandas · Matplotlib</div>
+    <div class="card-arrow">↗</div>
+  </div>
+
+  <div class="project-card card-reveal">
+    <div class="card-num">06</div>
+    <div class="card-title">Dashboard GitHub Stats</div>
+    <p class="card-desc">Visualisation des statistiques d'un profil GitHub : commits, langages, contributions.</p>
+    <div class="card-tags">
+      <span class="card-tag">API</span>
+      <span class="card-tag">Frontend</span>
+    </div>
+    <div class="card-tech">Vue.js · GitHub API · Chart.js</div>
+    <div class="card-arrow">↗</div>
+  </div>
+
+  <div class="project-card card-reveal">
+    <div class="card-num">07</div>
+    <div class="card-title">Scraper de Prix</div>
+    <p class="card-desc">Surveillance automatique de prix produits en ligne avec alertes email et historique de variation.</p>
+    <div class="card-tags">
+      <span class="card-tag">Automatisation</span>
+      <span class="card-tag">Avancé</span>
+    </div>
+    <div class="card-tech">Python · BeautifulSoup · SQLite</div>
+    <div class="card-arrow">↗</div>
+  </div>
+
+  <div class="project-card card-reveal">
+    <div class="card-num">08</div>
+    <div class="card-title">Portfolio Personnel</div>
+    <p class="card-desc">Site portfolio responsive avec animations CSS, mode sombre et formulaire de contact fonctionnel.</p>
+    <div class="card-tags">
+      <span class="card-tag">Frontend</span>
+      <span class="card-tag">Débutant</span>
+    </div>
+    <div class="card-tech">HTML · CSS · JavaScript</div>
+    <div class="card-arrow">↗</div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Code & Git</div>
+  <div style="display:flex;gap:2rem;align-items:center">
+    <a href="https://github.com" target="_blank" class="footer-link">GitHub ↗</a>
+    <a href="#projets" class="footer-link">↑ Haut</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card-reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
